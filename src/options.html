@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ERP Autofill – Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>ERP Autofill settings</h1>
+    <p class="note">
+      Everything is saved only in this browser (<code>chrome.storage.local</code>, not synced).
+      It is <strong>not encrypted</strong>: anyone who can use this Chrome profile can read it.
+    </p>
+
+    <form id="form" autocomplete="off">
+      <fieldset>
+        <legend>Login</legend>
+        <label>User ID (roll number)
+          <input id="userId" type="text" required>
+        </label>
+        <label>Password
+          <input id="password" type="password" required>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Security questions</legend>
+        <p class="hint">
+          ERP asks one of your 3 questions at random. Paste each question exactly as ERP shows it
+          (e.g. <em>My mother name</em>). You can also leave this empty: the first time a new
+          question appears, type the answer on the ERP page and press Get OTP – it is saved automatically.
+        </p>
+        <div id="qa"></div>
+        <button type="button" id="addQa">+ Add question</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>OTP from Gmail</legend>
+        <p class="hint">
+          The OTP mail is read from the Gmail account you are signed in to in this browser.
+          Use the account where ERP sends your OTP.
+        </p>
+        <label>Gmail account number
+          <input id="gmailAccount" type="number" min="0" max="9" value="0">
+          <small>The number in <code>mail.google.com/mail/u/<b>0</b>/</code> for that account.</small>
+        </label>
+        <label>Sender contains
+          <input id="senderFilter" type="text" value="iitkgp">
+          <small>Only mails whose sender contains this text are used.</small>
+        </label>
+        <label>OTP length
+          <input id="otpDigits" type="number" min="4" max="8" value="6">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Behaviour</legend>
+        <label class="check"><input id="autoRun" type="checkbox" checked> Fill automatically when the login page opens</label>
+        <label class="check"><input id="autoLogin" type="checkbox"> Press “Log In” automatically after the OTP is filled</label>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" class="primary">Save</button>
+        <button type="button" id="clear" class="danger">Delete all saved data</button>
+        <span id="status"></span>
+      </div>
+    </form>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

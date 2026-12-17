@@ -1,0 +1,16 @@
+#erp-autofill-toast {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 2147483647;
+  max-width: 360px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font: 14px/1.4 system-ui, sans-serif;
+  color: #fff;
+  background: #1f3a6e;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  display: none;
+}
+#erp-autofill-toast.ok { background: #1e7a46; }
+#erp-autofill-toast.error { background: #b3261e; }
